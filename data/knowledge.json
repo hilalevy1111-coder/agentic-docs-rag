@@ -1,0 +1,2581 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-15T21:36:37",
+  "sources": [
+    {
+      "tool": "claude_code",
+      "path": "CLAUDE.md",
+      "last_modified": "2026-12-02T21:26:44",
+      "hash": "sha256:598beaa09cd8b9fe58d4cdb94317d6c92e98507864b4c0b6a22df438585b957a"
+    },
+    {
+      "tool": "claude_code",
+      "path": "docs/DATA_SCHEMA.md",
+      "last_modified": "2026-12-02T21:29:48",
+      "hash": "sha256:a4a1e307a5c69627a64afb02251f9806a4c98d9b43a42b54d0371515c8232733"
+    },
+    {
+      "tool": "claude_code",
+      "path": "docs/DECISIONS.md",
+      "last_modified": "2026-12-02T21:26:45",
+      "hash": "sha256:d5d3665d874f298bee8469c6f1d9f8fe20fc40f195fe4f4f64fb91d542d64086"
+    },
+    {
+      "tool": "copilot",
+      "path": ".github/copilot-instructions.md",
+      "last_modified": "2026-12-02T21:26:45",
+      "hash": "sha256:ef55ea3a464ef96befa51711f0e4ac870ec0b658e2b34ee61c0cc9beb15af2f7"
+    }
+  ],
+  "items": {
+    "decisions": [
+      {
+        "id": "dec-001",
+        "title": "Storage method",
+        "summary": "Use browser's localStorage for data persistence",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-002",
+        "title": "Application language",
+        "summary": "Hebrew with right-to-left layout",
+        "tags": [
+          "i18n",
+          "rtl"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-003",
+        "title": "Application structure",
+        "summary": "Single-page application without a backend server",
+        "tags": [
+          "architecture"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-004",
+        "title": "Text direction for Latin input",
+        "summary": "Use dir=\"auto\" for user-entered Latin text like domain names and tags",
+        "tags": [
+          "rtl",
+          "i18n"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-005",
+        "title": "Task tag styling",
+        "summary": "Task tags have a bordered accent color with transparent background, unlike domain tags",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-006",
+        "title": "JavaScript Implementation",
+        "summary": "Using plain JavaScript without dependencies or build steps",
+        "tags": [
+          "code"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-007",
+        "title": "Script Loading",
+        "summary": "Loading scripts as regular `<script>` tags instead of modules",
+        "tags": [
+          "code"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-008",
+        "title": "User Data Handling",
+        "summary": "Inserting user data into DOM only as text using `el()` or `textContent`",
+        "tags": [
+          "security"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "dec-009",
+        "title": "Tag Normalization",
+        "summary": "All tags must pass through `normalizeTag()` and compared using `sameTag()`",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-010",
+        "title": "Focus Management",
+        "summary": "Actions rebuilding the list from a task card must return focus using `refocus()`",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-011",
+        "title": "Default subject ID",
+        "summary": "Replaced 'other' with 'general' as the default subject ID",
+        "tags": [
+          "data",
+          "migration"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-012",
+        "title": "Theme storage",
+        "summary": "Theme preference stored in localStorage under `studyTasks.theme`",
+        "tags": [
+          "storage",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            5,
+            11
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "dec-013",
+        "title": "Data backup",
+        "summary": "Corrupted data backups stored in localStorage under `studyTasks.data.corrupt.<timestamp>`",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            5,
+            11
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "dec-014",
+        "title": "Default domain",
+        "summary": "The default domain is set to 'general' ('כללי') for tasks with non-existent domains",
+        "tags": [
+          "domain"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            23,
+            32
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "dec-015",
+        "title": "Technology stack",
+        "summary": "JavaScript, HTML, and CSS without frameworks or build steps",
+        "tags": [
+          "tech"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-016",
+        "title": "File structure",
+        "summary": "Three separate files (index.html, styles.css, app.js) instead of a single HTML file",
+        "tags": [
+          "structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-017",
+        "title": "Script type",
+        "summary": "Regular script tag instead of module type",
+        "tags": [
+          "tech"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-018",
+        "title": "Storage",
+        "summary": "localStorage with a single key (`studyTasks.data`) and version field",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-019",
+        "title": "Theme storage",
+        "summary": "Theme stored separately (`studyTasks.theme`) and applied inline in <head>",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-020",
+        "title": "Color scheme",
+        "summary": "Follows system preference (`prefers-color-scheme`)",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-021",
+        "title": "Data corruption handling",
+        "summary": "Saves corrupted data with timestamp and starts fresh",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-022",
+        "title": "Data normalization",
+        "summary": "Completes and fixes fields instead of filtering tasks",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-023",
+        "title": "Due date format",
+        "summary": "Stored as `dueDate` and `dueTime` in local time",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-024",
+        "title": "Default due time",
+        "summary": "23:59 for due time",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-025",
+        "title": "List rendering",
+        "summary": "Rebuilds list with `replaceChildren` and updates countdown separately",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-026",
+        "title": "DOM manipulation",
+        "summary": "Uses `el()` helper to prevent HTML injection",
+        "tags": [
+          "security"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-027",
+        "title": "View state",
+        "summary": "Not saved between sessions",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-028",
+        "title": "Confirmation UI",
+        "summary": "Uses toast with undo instead of confirm dialog",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-029",
+        "title": "ID generation",
+        "summary": "Uses `crypto.randomUUID()` with fallback to `Date.now` + random",
+        "tags": [
+          "tech"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-030",
+        "title": "Cross-tab sync",
+        "summary": "Uses `storage` event for synchronization",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-031",
+        "title": "Default category",
+        "summary": "Default category is 'General'",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-032",
+        "title": "Time estimation",
+        "summary": "Added optional `estimatedMinutes` field to tasks",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-033",
+        "title": "RTL support",
+        "summary": "Use `lang=\"he\" dir=\"rtl\"` and logical CSS properties for correct RTL layout",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-034",
+        "title": "Font family",
+        "summary": "Use Rubik font with Assistant, Segoe UI, and system-ui as fallbacks",
+        "tags": [
+          "design",
+          "typography"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-035",
+        "title": "Color palette",
+        "summary": "Soft palette with warm cream background and subtle lavender accent, deep blue-gray in dark mode",
+        "tags": [
+          "design",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-036",
+        "title": "Domain colors",
+        "summary": "Medium pastels derived with `color-mix` for consistent domain colors in both light and dark modes",
+        "tags": [
+          "design",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-037",
+        "title": "Countdown levels",
+        "summary": "Four urgency levels with distinct colors for task deadlines",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-038",
+        "title": "Progress cards",
+        "summary": "Clickable progress cards with filters by domain, chips remain attached to the list",
+        "tags": [
+          "ui",
+          "interaction"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-039",
+        "title": "Domain chips",
+        "summary": "Display chips only for domains with open tasks, showing the count of open tasks",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-040",
+        "title": "Default list view",
+        "summary": "Show open tasks sorted by due date as the default list view",
+        "tags": [
+          "ui",
+          "interaction"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-041",
+        "title": "Domain management",
+        "summary": "Place domain management in a collapsible `<details>` section at the bottom of the page",
+        "tags": [
+          "ui",
+          "interaction"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-042",
+        "title": "Animations",
+        "summary": "Subtle animations for entrance and hover, disabled with `prefers-reduced-motion`",
+        "tags": [
+          "ui",
+          "accessibility"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-043",
+        "title": "Subtasks and notes",
+        "summary": "Added `subtasks` array and `notes` field to tasks, stored within the task",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-044",
+        "title": "Tags instead of priority",
+        "summary": "Replaced `priority` with free-form `tags` field",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-045",
+        "title": "Tag normalization",
+        "summary": "Tags are normalized (stripped of `#`, spaces compressed, max 30 chars, no duplicates)",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-046",
+        "title": "Tag filtering",
+        "summary": "Clicking a tag filters tasks by that tag, chip cancels filter",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-047",
+        "title": "Default sorting",
+        "summary": "Replaced priority sorting with 'newest first' (by `createdAt`)",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-048",
+        "title": "Default subject",
+        "summary": "Changed default subject to `general` from `other`",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-049",
+        "title": "Built-in subjects",
+        "summary": "Replaced built-in subjects list with new categories",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-050",
+        "title": "Subject mapping",
+        "summary": "Mapped `networks` to `communication` while preserving `id`",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-051",
+        "title": "Subject merging",
+        "summary": "Custom subjects matching new built-in names are merged",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-052",
+        "title": "Subject sorting",
+        "summary": "`normalize()` sorts subjects: built-in first (by `DEFAULT_SUBJECTS` order), then custom by creation order",
+        "tags": [
+          "task-structure"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-053",
+        "title": "Data saving",
+        "summary": "Data is saved immediately after successful load",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-054",
+        "title": "Subtask editing",
+        "summary": "Subtasks edited within task card panel, notes/tags in main form",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-055",
+        "title": "Expanded cards",
+        "summary": "Open cards tracked in `ui.expanded` Set (not persisted)",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-056",
+        "title": "Focus retention",
+        "summary": "`refocus()` restores focus after re-render caused by card actions",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-057",
+        "title": "Subtask deletion confirmation",
+        "summary": "Subtask deletion shows toast with undo option",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-058",
+        "title": "Text direction isolation",
+        "summary": "Subjects and tags displayed in elements with `dir=\"auto\"`",
+        "tags": [
+          "rtl"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-059",
+        "title": "Accent color",
+        "summary": "Purple replaced blue for accent color in both light and dark modes, with adjusted background halo.",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-060",
+        "title": "Domain colors",
+        "summary": "New domain colors assigned across the color wheel, with some hinting at technology-specific colors.",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-061",
+        "title": "Tag pills",
+        "summary": "Task tags are pill-shaped with accent color border and transparent background, filtering on click.",
+        "tags": [
+          "design",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-062",
+        "title": "Tag input",
+        "summary": "Tag field in forms is a chip input with comma/enter separation, backspace deletion, and autocomplete.",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-063",
+        "title": "Task meta row",
+        "summary": "Task card shows subtask counter and comment icon in meta row, with details in expandable panel.",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-064",
+        "title": "Details panel",
+        "summary": "Details panel includes wrapped comments, thin domain-colored progress bar, and strikethrough completed subtasks.",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            71,
+            80
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "dec-065",
+        "title": "Application Structure",
+        "summary": "The application is a single HTML page with clean HTML, CSS, and JavaScript, without any frameworks, dependencies, or build steps.",
+        "tags": [
+          "architecture"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      },
+      {
+        "id": "dec-066",
+        "title": "Data Storage",
+        "summary": "Application data is stored as a single object in localStorage under `studyTasks.data`, with a version number for migration purposes.",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      },
+      {
+        "id": "dec-067",
+        "title": "Date and Time Handling",
+        "summary": "Date and time fields are stored separately in local time (`dueDate` and `dueTime`) instead of as a timestamp to avoid UTC interpretation issues.",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      },
+      {
+        "id": "dec-068",
+        "title": "User Input Handling",
+        "summary": "User-provided text is inserted into the DOM using `textContent` to prevent interpreting user input as HTML.",
+        "tags": [
+          "security"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      },
+      {
+        "id": "dec-069",
+        "title": "Color Scheme Application",
+        "summary": "The color scheme is stored separately and applied early in `index.html` to prevent color scheme flashing during app load.",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            3,
+            9
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule-001",
+        "rule": "Use only logical properties for horizontal positioning (margin-inline, padding-inline, etc.)",
+        "scope": "ui",
+        "notes": "Do not use left/right or margin-left",
+        "tags": [
+          "rtl",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-002",
+        "rule": "All interface text must be in Hebrew, including aria-label, title, and error messages",
+        "scope": "i18n",
+        "notes": "",
+        "tags": [
+          "i18n"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-003",
+        "rule": "Colors must be defined through CSS variables, except for the white checkmark in filled checkboxes",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-004",
+        "rule": "The --c variable defines the theme color, with lighter shades derived using color-mix",
+        "scope": "ui",
+        "notes": "Works for both light and dark modes",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-005",
+        "rule": "Test all design changes in both light and dark modes",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-006",
+        "rule": "Buttons must be at least 44px high",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-007",
+        "rule": "Respect prefers-reduced-motion, do not override the global animation disable rule",
+        "scope": "ui",
+        "notes": "Global rule is in styles.css",
+        "tags": [
+          "ui",
+          "accessibility"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-008",
+        "rule": "Entry animations (enter class) only trigger for newly added tasks, not on every re-render",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            36,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-009",
+        "rule": "JavaScript must be plain, without dependencies or build steps",
+        "scope": "code",
+        "notes": "",
+        "tags": [
+          "code"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-010",
+        "rule": "Scripts are loaded as regular `<script>` tags, not modules",
+        "scope": "code",
+        "notes": "Modules do not load from `file://`",
+        "tags": [
+          "code"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-011",
+        "rule": "User data enters the DOM only as text via `el()` or `textContent`",
+        "scope": "security",
+        "notes": "Never use `innerHTML`, `insertAdjacentHTML`, or HTML templates with user data",
+        "tags": [
+          "security"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-012",
+        "rule": "All changes to `state` must go through `save()` followed by a redraw call",
+        "scope": "data",
+        "notes": "",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-013",
+        "rule": "Deletion actions must provide undo via toast, not `confirm()`",
+        "scope": "ui",
+        "notes": "Applies to sub-task deletion as of 2026-12-02",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-014",
+        "rule": "Tags must be normalized with `normalizeTag()` and compared using `sameTag()`",
+        "scope": "data",
+        "notes": "Case-insensitive comparison, added 2026-12-02",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-015",
+        "rule": "Actions rebuilding the list must return focus using `refocus()`",
+        "scope": "ui",
+        "notes": "Added 2026-12-02",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-016",
+        "rule": "Never silently delete user data",
+        "scope": "data",
+        "notes": "`normalize()` corrects values but never filters tasks",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-017",
+        "rule": "Dates are stored as `dueDate` (YYYY-MM-DD) and `dueTime` (HH:mm) in local time",
+        "scope": "data",
+        "notes": "Target date calculated only via `dueMs()`",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            50,
+            59
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-018",
+        "rule": "Every technical or design decision must be documented in `docs/DECISIONS.md` with a date (YYYY-MM-DD), the decision, and the reason.",
+        "scope": "general",
+        "notes": "",
+        "tags": [
+          "documentation"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            77,
+            83
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-019",
+        "rule": "Every change in the data structure (field added, removed, or changed meaning) must be documented in `docs/DATA_SCHEMA.md` with a date and schema version, along with a corresponding migration in the code.",
+        "scope": "general",
+        "notes": "",
+        "tags": [
+          "documentation",
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            77,
+            83
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-020",
+        "rule": "New interface or code rules, or new sensitive components, must be added to this file.",
+        "scope": "general",
+        "notes": "",
+        "tags": [
+          "documentation"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            77,
+            83
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "rule-021",
+        "rule": "The 'id' field must be a string with predefined or custom domains",
+        "scope": "data",
+        "notes": "Predefined domains: algorithms, python, csharp, os, networks (displayed as 'תקשורת'), junior-track, security, ai, angular, git, general. Custom domains follow the pattern 'custom-<uuid>'",
+        "tags": [
+          "domain"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            23,
+            32
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "rule-022",
+        "rule": "The 'name' field must be a string with a maximum of 40 characters",
+        "scope": "data",
+        "notes": "",
+        "tags": [
+          "display"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            23,
+            32
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "rule-023",
+        "rule": "The 'color' field must be a string in lowercase hex format '#rrggbb'",
+        "scope": "data",
+        "notes": "",
+        "tags": [
+          "design"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            23,
+            32
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "rule-024",
+        "rule": "Do not modify released migrations",
+        "scope": "general",
+        "notes": "",
+        "tags": [
+          "migrations"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            60,
+            65
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "rule-025",
+        "rule": "All buttons must be at least 44px high",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "ui",
+          "accessibility"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            28,
+            44
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-026",
+        "rule": "כל כפתור באפליקציה חייב להיות בגובה של לפחות 44 פיקסלים.",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            11,
+            14
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-027",
+        "rule": "כל טקסט בממשק חייב להיות בעברית ולהופיע מימין לשמאל. יש להגדיר `lang=\"he\"` ו-`dir=\"rtl\"` ולהשתמש במאפייני CSS לוגיים.",
+        "scope": "ui",
+        "notes": "",
+        "tags": [
+          "ui",
+          "rtl",
+          "i18n"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            11,
+            14
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "rule-028",
+        "rule": "Do not change the existing storage key `studyTasks.data` without explicitly migrating data from the old key.",
+        "scope": "storage",
+        "notes": "",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            16,
+            20
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "warn-001",
+        "area": "storage",
+        "message": "Changing localStorage can lead to data loss",
+        "severity": "high",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-002",
+        "area": "ui",
+        "message": "Calling renderAll() during color picker drag breaks the drag operation",
+        "severity": "high",
+        "tags": [
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            16,
+            34
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-003",
+        "area": "STORAGE_KEY",
+        "message": "Changing it can delete all existing user data. If a change is necessary, data must be migrated from the old key.",
+        "severity": "high",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-004",
+        "area": "THEME_KEY",
+        "message": "Exists in two locations. Mismatch causes flickering or loss of preference. Must be changed in both places together.",
+        "severity": "medium",
+        "tags": [
+          "ui",
+          "theme"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-005",
+        "area": "loadState / migrate / normalize / save",
+        "message": "Errors here delete or corrupt data. Must test with old data, corrupted JSON, and empty storage.",
+        "severity": "high",
+        "tags": [
+          "storage",
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-006",
+        "area": "SCHEMA_VERSION + MIGRATIONS",
+        "message": "Any data structure change must go through these. Version must be incremented, migration added, and documentation updated.",
+        "severity": "high",
+        "tags": [
+          "data",
+          "migration"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-007",
+        "area": "DEFAULT_SUBJECTS",
+        "message": "Existing IDs cannot be changed or removed. New subjects can be added, and names/colors can be modified.",
+        "severity": "medium",
+        "tags": [
+          "data"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-008",
+        "area": "MIGRATIONS[1] + REMOVED_V1_SUBJECTS",
+        "message": "Released migrations cannot be modified. Changes require new migrations. Must test v1 data with removed subjects and ensure proper migration.",
+        "severity": "high",
+        "tags": [
+          "migration"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "warn-009",
+        "area": "normalizeTag / sameTag / normalizeTags",
+        "message": "Critical for tag handling. Must test various edge cases including invalid tags, case sensitivity, and tag limits.",
+        "severity": "medium",
+        "tags": [
+          "data",
+          "tags"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "warn-010",
+        "area": "dueMs()",
+        "message": "Date parsing issues can cause time zone offsets. Must test tasks due at specific times.",
+        "severity": "medium",
+        "tags": [
+          "date",
+          "time"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-011",
+        "area": "formatDuration()",
+        "message": "Must handle Hebrew pluralization correctly. Test with various durations.",
+        "severity": "low",
+        "tags": [
+          "i18n",
+          "rtl"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-012",
+        "area": "el()",
+        "message": "Prevents HTML injection. Do not modify to allow HTML input.",
+        "severity": "high",
+        "tags": [
+          "security",
+          "ui"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:44"
+      },
+      {
+        "id": "warn-013",
+        "area": "localStorage",
+        "message": "Changing `studyTasks.data.corrupt.<timestamp>` keys may lead to data loss as they are not read by the app",
+        "severity": "medium",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            5,
+            11
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "warn-014",
+        "area": "builtin field",
+        "message": "Cannot delete built-in domains (where 'builtin' is true)",
+        "severity": "high",
+        "tags": [
+          "domain"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            23,
+            32
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "warn-015",
+        "area": "migrations",
+        "message": "Changing released migrations can cause data inconsistencies",
+        "severity": "high",
+        "tags": [
+          "migrations"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            60,
+            65
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "warn-016",
+        "area": "id field",
+        "message": "יציב ואסור לשנות אותו",
+        "severity": "high",
+        "tags": [
+          "data-integrity"
+        ],
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/היסטוריה: גרסאות קודמות/",
+          "line_range": [
+            95,
+            102
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "warn-017",
+        "area": "browser storage",
+        "message": "Changing the data structure can delete or corrupt all saved tasks. Schema changes require a new version, non-breaking migrations, updating `docs/DATA_SCHEMA.md`, and testing with old data, empty storage, and corrupted data.",
+        "severity": "high",
+        "tags": [
+          "storage"
+        ],
+        "source": {
+          "tool": "copilot",
+          "file": ".github/copilot-instructions.md",
+          "anchor": "/הנחיות לפרויקט\r/",
+          "line_range": [
+            16,
+            20
+          ]
+        },
+        "observed_at": "2026-12-02T21:26:45"
+      }
+    ],
+    "changes": [
+      {
+        "id": "chg-001",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "Replaced by tags",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-002",
+        "table": "DEFAULT_SUBJECTS",
+        "change": "modified",
+        "fields": [
+          "FALLBACK_SUBJECT_ID"
+        ],
+        "description": "Added FALLBACK_SUBJECT_ID and changed default from 'other' to 'general'",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-003",
+        "table": "MIGRATIONS",
+        "change": "added",
+        "fields": [
+          "MIGRATIONS[1]",
+          "REMOVED_V1_SUBJECTS"
+        ],
+        "description": "Added migration for version 1 to 2, including handling of removed subjects",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-004",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "Replaced by tags",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "/CLAUDE.md/",
+          "line_range": [
+            61,
+            75
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-005",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "Replaced by tags",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/אובייקט ה-state (גרסה 3)/",
+          "line_range": [
+            34,
+            50
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-006",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "estimatedMinutes"
+        ],
+        "description": "Added estimatedMinutes field with default value 0",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            67,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "chg-007",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "נמחק, בלי המרה לתגית",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            71,
+            77
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "chg-008",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "tags",
+          "notes",
+          "subtasks"
+        ],
+        "description": "נוספו `tags: []`, `notes: \"\"`, `subtasks: []`",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            71,
+            77
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "chg-009",
+        "table": "Categories",
+        "change": "removed",
+        "fields": [
+          "math",
+          "data-structures",
+          "databases",
+          "other"
+        ],
+        "description": "תחומים מובנים שהוסרו, המשימות שלהם עוברות ל-`general`",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            71,
+            77
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "chg-010",
+        "table": "Categories",
+        "change": "modified",
+        "fields": [
+          "algorithms",
+          "os",
+          "networks",
+          "security"
+        ],
+        "description": "ה-`id` נשמר, אבל השם והצבע מתעדכנים לערכי גרסה 2. `networks` נקרא עכשיו \"תקשורת\"",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            71,
+            77
+          ]
+        },
+        "observed_at": "2026-12-02T21:29:48"
+      },
+      {
+        "id": "chg-011",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "tags",
+          "notes",
+          "subtasks"
+        ],
+        "description": "תגיות חופשיות, הערות ותת־משימות נוספו לבקשת המשתמש",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            79,
+            87
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-012",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "העדיפות הוחלפה בתגיות חופשיות לבקשת המשתמש",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            79,
+            87
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-013",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "estimatedMinutes"
+        ],
+        "description": "נוספה הערכת זמן אופציונלית בדקות. משימות קיימות מקבלות 0 בהגירה",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/",
+          "line_range": [
+            79,
+            87
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-014",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "estimatedMinutes"
+        ],
+        "description": "Initialized to 0 in version 3 upgrade",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/היסטוריה: גרסאות קודמות/",
+          "line_range": [
+            91,
+            93
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-015",
+        "table": "Task",
+        "change": "modified",
+        "fields": [
+          "priority"
+        ],
+        "description": "Replaced by tags",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DATA_SCHEMA.md",
+          "anchor": "/מבנה הנתונים/היסטוריה: גרסאות קודמות/",
+          "line_range": [
+            104,
+            116
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-016",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "estimatedMinutes"
+        ],
+        "description": "Added optional time estimation field",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            5,
+            26
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-017",
+        "table": "Task",
+        "change": "modified",
+        "fields": [
+          "subtasks",
+          "notes",
+          "tags",
+          "domains"
+        ],
+        "description": "Added new fields for subtasks, notes, tags, and domains",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/",
+          "line_range": [
+            46,
+            48
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-018",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "subtasks",
+          "notes"
+        ],
+        "description": "Added subtasks array and notes field",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-019",
+        "table": "Task",
+        "change": "removed",
+        "fields": [
+          "priority"
+        ],
+        "description": "Removed priority field (not converted to tags)",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-020",
+        "table": "Task",
+        "change": "added",
+        "fields": [
+          "tags"
+        ],
+        "description": "Added free-form tags field with normalization rules",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      },
+      {
+        "id": "chg-021",
+        "table": "Subject",
+        "change": "modified",
+        "fields": [
+          "name"
+        ],
+        "description": "Replaced built-in subjects list and mapped 'networks' to 'communication'",
+        "source": {
+          "tool": "claude_code",
+          "file": "docs/DECISIONS.md",
+          "anchor": "/יומן החלטות/גרסה 2 (סכמה v2): תת־משימות, הערות, תגיות ותחומים חדשים/",
+          "line_range": [
+            50,
+            69
+          ]
+        },
+        "observed_at": "2026-12-02"
+      }
+    ]
+  }
+}
