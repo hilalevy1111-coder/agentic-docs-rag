@@ -1,0 +1,10 @@
+[
+  {"question": "מה הצבע הראשי של העיצוב?", "expected_route": "semantic", "must_include": ["סגול"]},
+  {"question": "אילו תחומי לימוד יש באפליקציה?", "expected_route": "structured", "must_include": ["אלגוריתמים"]},  {"question": "איזה גופן נבחר לאפליקציה?", "expected_route": "semantic", "must_include": ["Rubik"]},
+  {"question": "תן לי רשימה של כל ההחלטות שהתקבלו בפרויקט", "expected_route": "structured", "must_include": []},
+  {"question": "אילו שדות נוספו או הוסרו ממבנה המשימה?", "expected_route": "structured", "must_include": ["priority"]},
+  {"question": "מה ההנחיה העדכנית לגבי כיוון ימין לשמאל בממשק?", "expected_route": "structured", "must_include": []},
+  {"question": "אילו רכיבים סומנו כרגישים?", "expected_route": "structured", "must_include": []},
+  {"question": "מה השתנה בפרויקט בשבוע האחרון?", "expected_route": "structured", "must_include": ["לא נמצאו"]},
+  {"question": "מה מזג האוויר מחר בירושלים?", "expected_route": "semantic", "must_include": ["לא"]}
+]

@@ -32,9 +32,10 @@ ROUTES = [
     ToolMetadata(
         name="structured",
         description=("Questions that need FULL coverage or filtering: a list of ALL decisions/rules/"
-                     "warnings, the CURRENT/latest version of a guideline, a TIME range "
-                     "(last week, this month), what was added/removed in the data structure, "
-                     "things marked sensitive, or something repeated across documents."),
+                     "warnings, which options or values were defined in the project (e.g. which "
+                     "categories, domains or languages exist), the CURRENT/latest version of a "
+                     "guideline, a TIME range (last week, this month), what was added/removed in "
+                     "the data structure, things marked sensitive, or something repeated across documents."),
     ),
 ]
 
@@ -109,6 +110,7 @@ class DocsAgent(Workflow):
     @step
     async def semantic_search(self, ctx: Context, ev: SemanticSearchEvent) -> RetrievedEvent | RetryEvent:
         await add_trace(ctx, "semantic_search")
+        await ctx.store.set("tried_semantic", True)
         nodes = postprocess(await retriever.aretrieve(ev.query), ev.query)
         if not nodes:
             return RetryEvent(reason="no_results")
@@ -118,21 +120,26 @@ class DocsAgent(Workflow):
 
     # 3b. try again from a different angle (bounded!)
     @step
-    async def rewrite_query(self, ctx: Context, ev: RetryEvent) -> SemanticSearchEvent | StopEvent:
+    async def rewrite_query(self, ctx: Context, ev: RetryEvent) -> SemanticSearchEvent | StructuredSearchEvent | StopEvent:
         attempts = await ctx.store.get("attempts") + 1
         await ctx.store.set("attempts", attempts)
         await add_trace(ctx, f"retry:{ev.reason}")
+        question = await ctx.store.get("question")
         if attempts > MAX_ATTEMPTS:
+            # last chance: the same fact may sit as a clean item in the structured layer
+            if not await ctx.store.get("tried_structured", default=False):
+                await add_trace(ctx, "fallback:structured")
+                return StructuredSearchEvent(question=question)
             return StopEvent(result=await self._final(
                 ctx, "לא מצאתי מידע מספיק במסמכים כדי לענות על השאלה.", []))
-        question = await ctx.store.get("question")
         new_query = await config.llm.apredict(REWRITE_PROMPT, question=question, attempt=attempts)
         return SemanticSearchEvent(query=new_query.strip())
 
-        # 4. structured: LLM fills a query object, Python runs it
+    # 4. structured: LLM fills a query object, Python runs it
     @step
     async def structured_search(self, ctx: Context, ev: StructuredSearchEvent) -> StructuredResultEvent | SemanticSearchEvent | StopEvent:
         await add_trace(ctx, "structured_search")
+        await ctx.store.set("tried_structured", True)
         query = await self.query_program.acall(question=ev.question, today=date.today().isoformat())
         found = run_query(query, self.kb)
         if not found and query.since_days:
@@ -146,6 +153,10 @@ class DocsAgent(Workflow):
                 [],
             ))
         if not found:
+            if await ctx.store.get("tried_semantic", default=False):
+                # both routes tried - stop honestly instead of looping
+                return StopEvent(result=await self._final(
+                    ctx, "לא מצאתי מידע מספיק במסמכים כדי לענות על השאלה.", []))
             await add_trace(ctx, "fallback:semantic")
             return SemanticSearchEvent(query=ev.question)
         return StructuredResultEvent(query=query.model_dump(), found=found)
